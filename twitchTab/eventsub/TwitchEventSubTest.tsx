@@ -5,7 +5,7 @@ import {
     Stack,
     TextInput,
     TypeFace,
-} from '@greysole/spooder-component-library';
+} from '@spooder/webui-component-library';
 import React, { useState } from 'react';
 import useTwitch from '../../useTwitch';
 

@@ -4,7 +4,7 @@ import {
     SaveButton,
     Stack,
     useToast
-} from '@greysole/spooder-component-library';
+} from '@spooder/webui-component-library';
 import React, { useEffect } from 'react';
 import { FieldValues } from 'react-hook-form';
 import useTwitch from '../useTwitch';

@@ -1,0 +1,14 @@
+{
+  "name": "@spooder-webui-modules/twitch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Twitch integration module for the Spooder webui. Consumed as source via git submodule, not published to npm.",
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-hook-form": "^7.52.0",
+    "@reduxjs/toolkit": "^2.2.5",
+    "@fortawesome/free-solid-svg-icons": "^6.1.1",
+    "@spooder/webui-component-library": "^0.2.0"
+  }
+}

@@ -1,4 +1,4 @@
-import { Stack } from '@greysole/spooder-component-library';
+import { Stack } from '@spooder/webui-component-library';
 import React from 'react';
 import PageCircleLoader from '../../../../ui/common/input/general/PageCircleLoader';
 import useTwitch from '../useTwitch';

@@ -3,7 +3,7 @@ import {
     Button,
     Expandable,
     Stack
-} from '@greysole/spooder-component-library';
+} from '@spooder/webui-component-library';
 import React from 'react';
 import useTwitch from '../../useTwitch';
 import TwitchEventSubList from './TwitchEventSubList';
