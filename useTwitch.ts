@@ -24,7 +24,9 @@ import {
   useSaveAuthToBroadcasterMutation,
   useSaveTwitchConfigMutation,
   useSetUseWebhookTransportMutation,
+  useStopTestServerMutation,
   useTestEventsubMutation,
+  useTestTriggerNodeMutation,
   useUpdateChannelPointRewardMutation,
 } from './twitchSlice';
 
@@ -128,10 +130,35 @@ export default function useTwitch() {
     return { data, isLoading, error, refetch };
   }
 
-  function getCliInstalled() {
-    const { data, isLoading, error, refetch } = useGetCliInstalledQuery(null);
+  // `pollingInterval` is for the node test panel: the CLI's local test server stops itself
+  // once it goes idle, and nothing pushes that to the browser - without a poll the panel would
+  // keep warning that live events are paused long after they resumed.
+  function getCliInstalled(pollingInterval?: number) {
+    const { data, isLoading, error, refetch } = useGetCliInstalledQuery(null, { pollingInterval });
 
     return { data, isLoading, error, refetch };
+  }
+
+  function getTestTriggerNode() {
+    const [testTriggerNodeMutation, { isLoading }] = useTestTriggerNodeMutation();
+    // Same rule as the reward mutations: the route answers 200 with `{ error }` when the CLI
+    // refuses, so that has to become a rejection or every caller would have to check twice.
+    async function testTriggerNode(body: KeyedObject) {
+      const response = await testTriggerNodeMutation(body).unwrap();
+      if (response?.error) {
+        throw new Error(response.error);
+      }
+      return response;
+    }
+    return { testTriggerNode, isLoading };
+  }
+
+  function getStopTestServer() {
+    const [stopTestServerMutation, { isLoading }] = useStopTestServerMutation();
+    function stopTestServer() {
+      return stopTestServerMutation(null);
+    }
+    return { stopTestServer, isLoading };
   }
 
   function getInstallCli() {
@@ -257,6 +284,8 @@ export default function useTwitch() {
     getEventsubTestStatus,
     getCliInstalled,
     getInstallCli,
+    getTestTriggerNode,
+    getStopTestServer,
     getEnableTestEventsub,
     getDisableTestEventsub,
     getSaveAuthToBroadcaster,

@@ -6,7 +6,7 @@ export const twitchApi = createApi({
   baseQuery: fetchBaseQuery({ baseUrl: window.location.origin + '/twitch' }),
   // Rewards are edited from the node graph while the list is on screen, so every mutation
   // below invalidates the list rather than each caller refetching by hand.
-  tagTypes: ['ChannelPointRewards'],
+  tagTypes: ['ChannelPointRewards', 'TwitchCliStatus'],
   endpoints: (builder) => ({
     getEventSubs: builder.query({
       query: () => '/get_eventsubs',
@@ -46,6 +46,7 @@ export const twitchApi = createApi({
     }),
     getCliInstalled: builder.query({
       query: () => '/is_cli_installed',
+      providesTags: ['TwitchCliStatus'],
     }),
     installCli: builder.mutation({
       query: () => ({
@@ -55,6 +56,30 @@ export const twitchApi = createApi({
           'Content-type': 'application/json; charset=UTF-8',
         },
       }),
+      invalidatesTags: ['TwitchCliStatus'],
+    }),
+    stopTestServer: builder.mutation({
+      query: () => ({
+        url: '/stop_test_server',
+        method: 'get',
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+      invalidatesTags: ['TwitchCliStatus'],
+    }),
+    testTriggerNode: builder.mutation({
+      query: (body: KeyedObject) => ({
+        url: '/test_trigger_node',
+        method: 'post',
+        body: JSON.stringify(body),
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+      // A websocket-transport test starts the local test server on first use, which the panel
+      // reports as a live state - so the status query has to be re-read after every run.
+      invalidatesTags: ['TwitchCliStatus'],
     }),
     setUseWebhookTransport: builder.mutation({
       query: ({ useWebhookTransport }) => ({
@@ -217,6 +242,8 @@ export const {
   useRefreshEventSubsMutation,
   useDeleteEventSubMutation,
   useInitEventSubMutation,
+  useStopTestServerMutation,
+  useTestTriggerNodeMutation,
   useCreateChannelPointRewardMutation,
   useUpdateChannelPointRewardMutation,
   useDeleteChannelPointRewardMutation,
