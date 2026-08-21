@@ -4,6 +4,9 @@ import { KeyedObject } from '../../../ui/Types';
 export const twitchApi = createApi({
   reducerPath: 'twitchApi',
   baseQuery: fetchBaseQuery({ baseUrl: window.location.origin + '/twitch' }),
+  // Rewards are edited from the node graph while the list is on screen, so every mutation
+  // below invalidates the list rather than each caller refetching by hand.
+  tagTypes: ['ChannelPointRewards'],
   endpoints: (builder) => ({
     getEventSubs: builder.query({
       query: () => '/get_eventsubs',
@@ -25,7 +28,15 @@ export const twitchApi = createApi({
     }),
     getChannelPointRewards: builder.query({
       query: () => '/get_channelpoint_rewards',
-      transformResponse: (response: KeyedObject) => response.data,
+      // `manageable` is the subset of ids this Spooder created and may therefore edit or
+      // delete; every other reward on the channel is read-only to us but still redeemable,
+      // so both travel together rather than as two queries the UI would have to join.
+      transformResponse: (response: KeyedObject) => ({
+        rewards: (response.data ?? []) as KeyedObject[],
+        manageable: (response.manageable ?? []) as string[],
+        error: response.error as string | undefined,
+      }),
+      providesTags: ['ChannelPointRewards'],
     }),
     getEventSubsByUser: builder.query({
       query: (twitchId: string) => `/get_eventsubs_by_user?twitchid=${twitchId}`,
@@ -147,6 +158,39 @@ export const twitchApi = createApi({
         },
       }),
     }),
+    createChannelPointReward: builder.mutation({
+      query: (reward: KeyedObject) => ({
+        url: '/create_channelpoint_reward',
+        method: 'post',
+        body: JSON.stringify(reward),
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+      invalidatesTags: ['ChannelPointRewards'],
+    }),
+    updateChannelPointReward: builder.mutation({
+      query: ({ id, ...reward }: KeyedObject) => ({
+        url: '/update_channelpoint_reward',
+        method: 'post',
+        body: JSON.stringify({ id, ...reward }),
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+      invalidatesTags: ['ChannelPointRewards'],
+    }),
+    deleteChannelPointReward: builder.mutation({
+      query: (id: string) => ({
+        url: '/delete_channelpoint_reward',
+        method: 'post',
+        body: JSON.stringify({ id }),
+        headers: {
+          'Content-type': 'application/json; charset=UTF-8',
+        },
+      }),
+      invalidatesTags: ['ChannelPointRewards'],
+    }),
   }),
 });
 
@@ -173,4 +217,7 @@ export const {
   useRefreshEventSubsMutation,
   useDeleteEventSubMutation,
   useInitEventSubMutation,
+  useCreateChannelPointRewardMutation,
+  useUpdateChannelPointRewardMutation,
+  useDeleteChannelPointRewardMutation,
 } = twitchApi;

@@ -1,27 +1,31 @@
 import { FieldValues } from 'react-hook-form';
+import { KeyedObject } from '../../../ui/Types';
 import {
-    useConvertEventSubToSpooderMutation,
-    useDeleteEventSubMutation,
-    useDisableTestEventsubMutation,
-    useEnableTestEventsubMutation,
-    useGetAvailableEventSubsQuery,
-    useGetAvailableScopesQuery,
-    useGetChannelPointRewardsQuery,
-    useGetCliInstalledQuery,
-    useGetConfigQuery,
-    useGetEventSubsByUserQuery,
-    useGetEventSubsQuery,
-    useGetLinkedAccountsQuery,
-    useGetTestEventsubStatusQuery,
-    useGetUseWebhookTransportQuery,
-    useInitEventSubMutation,
-    useInstallCliMutation,
-    useRefreshEventSubsMutation,
-    useRevokeTokenMutation,
-    useSaveAuthToBroadcasterMutation,
-    useSaveTwitchConfigMutation,
-    useSetUseWebhookTransportMutation,
-    useTestEventsubMutation,
+  useConvertEventSubToSpooderMutation,
+  useCreateChannelPointRewardMutation,
+  useDeleteChannelPointRewardMutation,
+  useDeleteEventSubMutation,
+  useDisableTestEventsubMutation,
+  useEnableTestEventsubMutation,
+  useGetAvailableEventSubsQuery,
+  useGetAvailableScopesQuery,
+  useGetChannelPointRewardsQuery,
+  useGetCliInstalledQuery,
+  useGetConfigQuery,
+  useGetEventSubsByUserQuery,
+  useGetEventSubsQuery,
+  useGetLinkedAccountsQuery,
+  useGetTestEventsubStatusQuery,
+  useGetUseWebhookTransportQuery,
+  useInitEventSubMutation,
+  useInstallCliMutation,
+  useRefreshEventSubsMutation,
+  useRevokeTokenMutation,
+  useSaveAuthToBroadcasterMutation,
+  useSaveTwitchConfigMutation,
+  useSetUseWebhookTransportMutation,
+  useTestEventsubMutation,
+  useUpdateChannelPointRewardMutation,
 } from './twitchSlice';
 
 export default function useTwitch() {
@@ -32,9 +36,54 @@ export default function useTwitch() {
   }
 
   function getChannelPointRewards() {
-    const { data, isLoading, error } = useGetChannelPointRewardsQuery(null);
+    const { data, isLoading, error, refetch } = useGetChannelPointRewardsQuery(null);
 
-    return { data, isLoading, error };
+    return {
+      // Defaulted here rather than at every call site: the reward pickers and the editor all
+      // want to map over the list without first proving the query has resolved.
+      rewards: data?.rewards ?? [],
+      manageable: data?.manageable ?? [],
+      // Twitch's own complaint (no broadcaster token, revoked scope) travels in the body, so
+      // it isn't in RTK's `error` - the pickers report either.
+      rewardsError: data?.error,
+      isLoading,
+      error,
+      refetch,
+    };
+  }
+
+  // The reward routes answer 200 with `{ error }` when Twitch refuses (a duplicate title, a
+  // missing scope), so an awaited call would otherwise look like a success carrying an error
+  // field. Rejecting here means every caller handles both failures in one catch.
+  function unwrapReward(response: KeyedObject): KeyedObject {
+    if (response?.error) {
+      throw new Error(response.error);
+    }
+    return response;
+  }
+
+  function getCreateChannelPointReward() {
+    const [createRewardMutation, { isLoading }] = useCreateChannelPointRewardMutation();
+    async function createChannelPointReward(reward: KeyedObject) {
+      return unwrapReward(await createRewardMutation(reward).unwrap());
+    }
+    return { createChannelPointReward, isLoading };
+  }
+
+  function getUpdateChannelPointReward() {
+    const [updateRewardMutation, { isLoading }] = useUpdateChannelPointRewardMutation();
+    async function updateChannelPointReward(id: string, reward: KeyedObject) {
+      return unwrapReward(await updateRewardMutation({ id, ...reward }).unwrap());
+    }
+    return { updateChannelPointReward, isLoading };
+  }
+
+  function getDeleteChannelPointReward() {
+    const [deleteRewardMutation, { isLoading }] = useDeleteChannelPointRewardMutation();
+    async function deleteChannelPointReward(id: string) {
+      return unwrapReward(await deleteRewardMutation(id).unwrap());
+    }
+    return { deleteChannelPointReward, isLoading };
   }
 
   function getEventSubs() {
@@ -196,6 +245,9 @@ export default function useTwitch() {
     getSetUseWebhookTransport,
     getTwitchConfig,
     getChannelPointRewards,
+    getCreateChannelPointReward,
+    getUpdateChannelPointReward,
+    getDeleteChannelPointReward,
     getAvailableEventSubs,
     getAvailableScopes,
     getLinkedAccounts,
