@@ -7,7 +7,7 @@ import {
   TextInput,
   TypeFace,
 } from '@spooder/webui-component-library';
-import { KeyedObject } from '../../../../ui/Types';
+import { KeyedObject } from '@spooder/webui-module-sdk';
 
 // The attribute set Twitch's custom-reward endpoints accept, and the shape this form edits.
 // Kept as a plain object rather than react-hook-form state: these values live on Twitch, not

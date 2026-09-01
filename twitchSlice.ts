@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { KeyedObject } from '../../../ui/Types';
+import { KeyedObject } from '@spooder/webui-module-sdk';
 
 export const twitchApi = createApi({
   reducerPath: 'twitchApi',

@@ -6,7 +6,7 @@ import {
     useDialog,
 } from '@spooder/webui-component-library';
 import React from 'react';
-import useServer from '../../../../../app/hooks/useServer';
+import { useServer } from '@spooder/webui-module-sdk';
 import useTwitch from '../../useTwitch';
 
 export default function TwitchEventSubWebhook() {

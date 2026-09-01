@@ -1,6 +1,6 @@
 import { FormSelectDropdown } from '@spooder/webui-component-library';
 import { useFormContext } from 'react-hook-form';
-import { KeyedObject, SelectOption } from '../../../../ui/Types';
+import { KeyedObject, SelectOption } from '@spooder/webui-module-sdk';
 import useTwitch from '../useTwitch';
 
 interface FormTwitchRewardSelectProps {

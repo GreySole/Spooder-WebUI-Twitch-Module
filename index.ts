@@ -1,5 +1,5 @@
-import { TwitchIcon } from '../../../ui/common/icons/icons';
-import type { ModuleDefinition } from '../../types';
+import { faTwitch } from '@fortawesome/free-brands-svg-icons';
+import type { ModuleDefinition } from '@spooder/webui-module-sdk';
 import FormTwitchRewardSelect from './components/FormTwitchRewardSelect';
 import TwitchNodeTestPanel from './components/TwitchNodeTestPanel';
 import TwitchRewardInspector from './components/TwitchRewardInspector';
@@ -10,7 +10,7 @@ const TwitchModule: ModuleDefinition = {
   key: 'twitch',
   tabConfig: {
     label: 'Twitch',
-    icon: TwitchIcon,
+    icon: faTwitch,
     parentTab: 'module',
   },
   Component: TwitchTab,

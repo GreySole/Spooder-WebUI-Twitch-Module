@@ -1,6 +1,6 @@
 import { Stack } from '@spooder/webui-component-library';
 import React from 'react';
-import PageCircleLoader from '../../../../ui/common/input/general/PageCircleLoader';
+import { PageCircleLoader } from '@spooder/webui-module-sdk';
 import useTwitch from '../useTwitch';
 import TwitchTabFormContextProvider from './context/TwitchFormContext';
 import TwitchEventSub from './eventsub/TwitchEventSub';

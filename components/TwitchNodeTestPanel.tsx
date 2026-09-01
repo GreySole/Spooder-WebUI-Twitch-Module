@@ -14,9 +14,9 @@ import {
 } from '@spooder/webui-component-library';
 import { useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { ModuleNodeTestPanelProps } from '../../../types';
-import { buildNodeValueKey } from '../../../../ui/tabs/eventsTab/FormKeys';
-import { KeyedObject, SelectOption, TriggerTestParam } from '../../../../ui/Types';
+import { ModuleNodeTestPanelProps } from '@spooder/webui-module-sdk';
+import { buildNodeValueKey } from '@spooder/webui-module-sdk';
+import { KeyedObject, SelectOption, TriggerTestParam } from '@spooder/webui-module-sdk';
 import useTwitch from '../useTwitch';
 
 // Fires a real EventSub notification at Spooder through the Twitch CLI, so a graph can be run

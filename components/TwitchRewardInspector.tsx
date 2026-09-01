@@ -11,8 +11,8 @@ import {
 } from '@spooder/webui-component-library';
 import { useEffect, useRef, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { buildNodeValueKey } from '../../../../ui/tabs/eventsTab/FormKeys';
-import { KeyedObject } from '../../../../ui/Types';
+import { buildNodeValueKey } from '@spooder/webui-module-sdk';
+import { KeyedObject } from '@spooder/webui-module-sdk';
 import useTwitch from '../useTwitch';
 import TwitchRewardForm, {
   draftToPayload,

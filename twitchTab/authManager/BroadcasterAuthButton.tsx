@@ -1,6 +1,6 @@
 import { LinkButton, TypeFace } from '@spooder/webui-component-library';
 import React from 'react';
-import useConfig from '../../../../../app/hooks/useConfig';
+import { useConfig } from '@spooder/webui-module-sdk';
 import useTwitch from '../../useTwitch';
 
 export default function BroadcasterAuthButton() {
