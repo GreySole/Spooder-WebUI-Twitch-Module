@@ -1,6 +1,7 @@
 {
   "name": "@spooder-webui-modules/twitch",
   "version": "0.6.1",
+  "spooder": ">=0.6.14",
   "private": true,
   "description": "Twitch integration module for the Spooder webui. Built as a Module Federation remote and published as a release asset.",
   "peerDependencies": {
