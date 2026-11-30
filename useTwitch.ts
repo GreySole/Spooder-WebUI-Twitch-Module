@@ -9,6 +9,7 @@ import {
   useEnableTestEventsubMutation,
   useGetAvailableEventSubsQuery,
   useGetAvailableScopesQuery,
+  useGetPermissionsQuery,
   useGetChannelPointRewardsQuery,
   useGetCliInstalledQuery,
   useGetConfigQuery,
@@ -96,6 +97,16 @@ export default function useTwitch() {
 
   function getAvailableEventSubs() {
     const { data, isLoading, error } = useGetAvailableEventSubsQuery(null);
+
+    return { data, isLoading, error };
+  }
+
+  function getPermissions() {
+    // Authorizing happens in another tab and plugins change elsewhere, so never trust the cache.
+    const { data, isLoading, error } = useGetPermissionsQuery(null, {
+      refetchOnMountOrArgChange: true,
+      refetchOnFocus: true,
+    });
 
     return { data, isLoading, error };
   }
@@ -277,6 +288,7 @@ export default function useTwitch() {
     getDeleteChannelPointReward,
     getAvailableEventSubs,
     getAvailableScopes,
+    getPermissions,
     getLinkedAccounts,
     getEventSubs,
     getEventSubsByUser,

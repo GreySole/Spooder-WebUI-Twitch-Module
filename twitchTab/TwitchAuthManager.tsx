@@ -13,6 +13,7 @@ import useTwitch from '../useTwitch';
 import BotAuthButton from './authManager/BotAuthButton';
 import BroadcasterAuthButton from './authManager/BroadcasterAuthButton';
 import TwitchAuthTutorial from './TwitchAuthTutorial';
+import TwitchPermissionWarning from './TwitchPermissionWarning';
 
 export default function TwitchAuthManager() {
   const { getRevokeToken, getLinkedAccounts, getTwitchConfig } = useTwitch();
@@ -34,6 +35,7 @@ export default function TwitchAuthManager() {
           account. Then click Authorize for the Chat Bot section.
         </TypeFace>
       ) : null}
+      <TwitchPermissionWarning />
       <Border borderBottom>
         {twitchConfig['client-id'] && twitchConfig['client-secret'] ? (
           <Box width='100%' justifyContent='space-evenly' padding='small'>

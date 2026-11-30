@@ -14,6 +14,9 @@ export const twitchApi = createApi({
     getAvailableEventSubs: builder.query({
       query: () => '/get_available_eventsubs',
     }),
+    getPermissions: builder.query({
+      query: () => '/permissions',
+    }),
     getAvailableScopes: builder.query({
       query: () => '/get_available_scopes',
     }),
@@ -227,6 +230,7 @@ export const {
   useGetEventSubsQuery,
   useGetAvailableEventSubsQuery,
   useGetAvailableScopesQuery,
+  useGetPermissionsQuery,
   useGetLinkedAccountsQuery,
   useGetConfigQuery,
   useGetChannelPointRewardsQuery,
